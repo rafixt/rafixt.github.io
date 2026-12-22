@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iron Man HUD — RAFIxT</title>
+<style>
+html,body{margin:0;height:100%;background:#02070d;overflow:hidden;font-family:monospace;color:#7fe7ff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.panel{position:fixed;z-index:9;border:1px solid rgba(80,220,255,.55);background:rgba(4,24,38,.55);padding:12px 16px;font-size:13px;line-height:1.7;backdrop-filter:blur(3px)}
+#tl{left:18px;top:18px}#tr{right:18px;top:18px;text-align:right}#bl{left:18px;bottom:18px}
+.sig{position:fixed;right:18px;bottom:18px;z-index:9;border:1.5px solid rgba(255,255,255,.85);border-radius:10px;padding:7px 16px;font:600 14px monospace;color:#fff;background:rgba(0,0,0,.35)}
+b{color:#d8f7ff}.warn{color:#ffb347}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="panel" id="tl"><b>J.A.R.V.I.S.</b><br>SYSTEMS ONLINE<br>ARC REACTOR <span id="pwr">100</span>%</div>
+<div class="panel" id="tr">TARGET LOCK<br><span class="warn" id="tgt">SCANNING…</span><br>ALT <span id="alt">0</span> M</div>
+<div class="panel" id="bl">SUIT INTEGRITY <span id="int">98</span>%<br>THRUSTERS READY</div>
+<div class="sig">RAFIxT</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W,H,mx=.5,my=.5;
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',rs);rs();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+let t=0;
+function ring(x,y,r,a0,a1,w,c){ctx.strokeStyle=c;ctx.lineWidth=w*devicePixelRatio;ctx.beginPath();ctx.arc(x,y,r,a0,a1);ctx.stroke()}
+function frame(){t+=.016;ctx.fillStyle='#02070d';ctx.fillRect(0,0,W,H);
+  const cx=W/2+(mx-.5)*W*.04,cy=H/2+(my-.5)*H*.04,R=Math.min(W,H)*.34,d=devicePixelRatio;
+  // grid dots
+  ctx.fillStyle='rgba(80,200,255,.16)';
+  for(let x=0;x<W;x+=44*d)for(let y=0;y<H;y+=44*d){ctx.beginPath();ctx.arc(x,y,1.3*d,0,6.283);ctx.fill()}
+  // rotating rings
+  ring(cx,cy,R,t,t+4.4,3,'#39d5ff');ring(cx,cy,R*.88,-t*1.4,-t*1.4+3.6,2,'#1b8fb8');
+  ring(cx,cy,R*.72,t*2.2,t*2.2+2.4,5,'#8ff1ff');ring(cx,cy,R*.55,-t*.8,-t*.8+5.2,2,'#39d5ff');
+  for(let i=0;i<60;i++){const a=i/60*6.283+t*.25,l=i%5?R*.03:R*.07;
+    ctx.strokeStyle='#5fe3ff';ctx.lineWidth=2*d;ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*R*1.04,cy+Math.sin(a)*R*1.04);
+    ctx.lineTo(cx+Math.cos(a)*(R*1.04+l),cy+Math.sin(a)*(R*1.04+l));ctx.stroke()}
+  // arc reactor core
+  const pulse=.9+.1*Math.sin(t*4);
+  const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.34*pulse);
+  g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#aef4ff');g.addColorStop(1,'rgba(40,180,255,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*.34*pulse,0,6.283);ctx.fill();
+  for(let i=0;i<10;i++){const a=i/10*6.283-t;
+    ctx.fillStyle='#d9fbff';ctx.beginPath();ctx.arc(cx+Math.cos(a)*R*.30,cy+Math.sin(a)*R*.30,4*d,0,6.283);ctx.fill()}
+  // target reticle following pointer
+  const tx=mx*W,ty=my*H;
+  ring(tx,ty,34*d,t*3,t*3+4.8,2,'#ffb347');
+  ctx.strokeStyle='#ffb347';ctx.lineWidth=2*d;
+  [[-52,0,-38,0],[38,0,52,0],[0,-52,0,-38],[0,38,0,52]].forEach(([a,b,c,e])=>{
+    ctx.beginPath();ctx.moveTo(tx+a*d,ty+b*d);ctx.lineTo(tx+c*d,ty+e*d);ctx.stroke()});
+  document.getElementById('pwr').textContent=Math.round(97+3*Math.sin(t*2));
+  document.getElementById('alt').textContent=Math.round(120+80*Math.sin(t*.5));
+  document.getElementById('int').textContent=Math.round(97+2*Math.cos(t*.7));
+  document.getElementById('tgt').textContent=(t%6<3)?'SCANNING…':'LOCKED';
+  requestAnimationFrame(frame)}
+frame();
+</script>
+</body>
+</html>
