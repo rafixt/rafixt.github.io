@@ -1,228 +1,976 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
 <title>RAFIxT — Founder of HOST NEED</title>
 <meta name="description" content="RAFIxT — Founder of HOST NEED. Web hosting, domains, free & paid subdomains, bulk SMS. Python & Laravel developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+  button,[role="button"],a.btn,summary{min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   :root{
-    --bg:#070b14; --card:#0d1424; --card2:#111a30; --line:#1e2a47;
-    --text:#e8eefc; --muted:#93a4c7; --accent:#4f8cff; --accent2:#9b5cff;
-    --pink:#ff5c9e; --green:#2fd68a;
+    --bg:#eef1f5; --col:#ffffff; --ink:#0b1220; --muted:#5b6675; --faint:#93a0b0;
+    --line:#e4e9f0; --grid:#e2e8f0; --card:#ffffff; --chip:#f7f9fb;
+    --accent:#00a86b; --accent-2:#2563eb; --pink:#e2136e;
+    --shadow:0 1px 2px rgba(11,18,32,.05),0 10px 30px rgba(11,18,32,.06);
+    --shadow-lg:0 2px 4px rgba(11,18,32,.06),0 24px 48px rgba(11,18,32,.12);
+    --hover:#f4f7fa;
   }
-  *{margin:0;padding:0;box-sizing:border-box}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#06090e; --col:#0c1118; --ink:#eef2f8; --muted:#9aa7b8; --faint:#64748b;
+      --line:#1c2634; --grid:#101823; --card:#111927; --chip:#111927;
+      --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.35);
+      --shadow-lg:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.5);
+      --hover:#16202f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#06090e; --col:#0c1118; --ink:#eef2f8; --muted:#9aa7b8; --faint:#64748b;
+    --line:#1c2634; --grid:#101823; --card:#111927; --chip:#111927;
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.35);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.5);
+    --hover:#16202f;
+  }
+  *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
   body{
-    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    margin:0; color:var(--ink);
+    font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     background:
-      radial-gradient(600px 400px at 15% -5%,rgba(79,140,255,.22),transparent 60%),
-      radial-gradient(700px 500px at 90% 10%,rgba(155,92,255,.18),transparent 60%),
-      radial-gradient(600px 500px at 50% 110%,rgba(255,92,158,.12),transparent 60%);
+      radial-gradient(900px 420px at 50% -120px, rgba(0,168,107,.10), transparent 65%),
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+      var(--bg);
+    background-size:auto,44px 44px,44px 44px,auto;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1020px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  ::selection{background:rgba(0,200,83,.28)}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+  h1,h2,h3{font-family:"Sora","Manrope",sans-serif}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- top bar ---------- */
   header{
-    position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);
-    background:rgba(7,11,20,.72);border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:30;
+    background:color-mix(in srgb,var(--col) 82%,transparent);
+    backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4);
+    border-bottom:1px solid var(--line);
   }
-  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
-  .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  nav .links{display:flex;gap:22px}
-  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
-  nav a:hover{color:var(--text)}
-  @media(max-width:640px){nav .links{display:none}}
-  .hero{padding:84px 0 60px;text-align:center}
+  .bar{
+    max-width:760px; margin:0 auto; padding:0 24px; height:60px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .logo{display:inline-flex; align-items:center; gap:10px; font-family:"Sora",sans-serif;
+    font-weight:800; letter-spacing:-.02em; font-size:15.5px; text-decoration:none; white-space:nowrap}
+  .logo .mark{
+    width:30px; height:30px; border-radius:9px; flex:none; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(140deg,#12233a,#05090f); color:#fff; font-size:14px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 4px 12px rgba(11,18,32,.25);
+  }
+  .logo .mark i{color:#2ee59d; font-style:normal}
+  .logo span{color:var(--faint); font-weight:600}
+  nav{display:flex; align-items:center; gap:2px}
+  nav a{
+    text-decoration:none; color:var(--muted); font-size:14px; font-weight:700;
+    padding:8px 12px; border-radius:99px; display:inline-flex; align-items:center; min-height:36px;
+    transition:color .15s ease,background .15s ease;
+  }
+  nav a:hover{color:var(--ink); background:var(--hover)}
+  .nav-sep{width:1px; height:18px; background:var(--line); margin:0 8px}
+  #themeBtn{
+    width:38px; height:38px; border:1px solid var(--line); background:var(--card); color:var(--muted);
+    border-radius:50%; cursor:pointer; display:grid; place-items:center; padding:0; flex:none;
+    transition:color .15s ease,transform .15s ease,border-color .15s ease;
+  }
+  #themeBtn:hover{color:var(--ink); transform:rotate(18deg); border-color:var(--faint)}
+  #themeBtn svg{width:16px; height:16px}
+
+  /* ---------- center column ---------- */
+  .col{
+    max-width:760px; margin:0 auto; background:var(--col);
+    border-left:1px solid var(--line); border-right:1px solid var(--line);
+    box-shadow:0 0 60px rgba(11,18,32,.05);
+  }
+  section{padding:52px 28px}
+  section + section{border-top:1px solid var(--line)}
+  .hero{padding-top:26px}
+
+  /* hero entrance */
+  @keyframes rise{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
+  .hero > *{animation:rise .7s cubic-bezier(.22,.8,.3,1) both}
+  .hero > *:nth-child(2){animation-delay:.08s}
+  .hero > *:nth-child(3){animation-delay:.14s}
+  .hero > *:nth-child(4){animation-delay:.2s}
+  .hero > *:nth-child(5){animation-delay:.26s}
+  .hero > *:nth-child(6){animation-delay:.32s}
+  .hero > *:nth-child(7){animation-delay:.38s}
+  .hero > *:nth-child(8){animation-delay:.44s}
+  .hero > *:nth-child(9){animation-delay:.5s}
+  .hero > *:nth-child(10){animation-delay:.56s}
+
+  /* ---------- banner ---------- */
+  .banner{
+    position:relative; color:#fff; border-radius:20px; height:228px;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:28px 30px; overflow:visible; isolation:isolate;
+    background:
+      radial-gradient(520px 260px at 88% -30%, rgba(37,99,235,.45), transparent 62%),
+      radial-gradient(460px 260px at 6% 115%, rgba(0,200,83,.34), transparent 60%),
+      linear-gradient(135deg,#0d1b2e 0%,#05090f 58%,#07130d 100%);
+    box-shadow:var(--shadow-lg);
+  }
+  .banner-clip{position:absolute; inset:0; border-radius:inherit; overflow:hidden; z-index:0}
+  .banner-clip::before{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);
+    background-size:22px 22px;
+    -webkit-mask-image:linear-gradient(100deg,#000 30%,transparent 85%);
+            mask-image:linear-gradient(100deg,#000 30%,transparent 85%);
+  }
+  .banner-clip::after{
+    content:""; position:absolute; right:-70px; top:-90px; width:270px; height:270px;
+    border-radius:50%; border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 0 0 34px rgba(255,255,255,.03),0 0 0 72px rgba(255,255,255,.02);
+  }
+  .banner h2{position:relative; z-index:1}
+  .banner .status{
+    position:absolute; top:18px; left:20px;
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.16em;
+    color:#c9f7df; background:rgba(0,200,83,.14); border:1px solid rgba(46,229,157,.35);
+    padding:5px 11px; border-radius:99px;
+  }
+  .banner .status i{width:7px; height:7px; border-radius:50%; background:#2ee59d;
+    box-shadow:0 0 0 0 rgba(46,229,157,.6); animation:pulse 2s ease-out infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
+  .banner h2{
+    margin:14px 0 0; font-family:"JetBrains Mono",monospace; font-weight:700;
+    font-size:clamp(27px,6.2vw,44px); letter-spacing:.005em; line-height:1.12;
+  }
+  .banner h2 .dot{color:#5eead4}
+  .banner h2 .grad{
+    background:linear-gradient(92deg,#2ee59d,#38bdf8);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .banner h2 .cursor{color:#2ee59d; animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .banner .tag{
+    position:absolute; right:20px; bottom:16px;
+    font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.16em; color:rgba(255,255,255,.55);
+  }
+  .banner .chips{position:absolute; right:20px; top:52px; display:grid; gap:8px; justify-items:end}
+  .banner .chips span{
+    font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.06em;
+    color:rgba(255,255,255,.85); background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16); padding:5px 11px; border-radius:99px;
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+  }
   .avatar{
-    width:110px;height:110px;margin:0 auto 26px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:2.6rem;font-weight:800;color:#fff;
-    background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));
-    box-shadow:0 18px 50px rgba(99,102,241,.45);
+    position:absolute; left:22px; bottom:-40px; width:112px; height:112px; border-radius:50%;
+    background:linear-gradient(150deg,#16283f,#05090f 70%); color:#fff;
+    border:4px solid var(--col); display:grid; place-items:center;
+    font-family:"Sora",sans-serif; font-size:44px; font-weight:800; letter-spacing:-.03em;
+    box-shadow:0 14px 34px rgba(11,18,32,.28); user-select:none;
   }
-  .hero h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.15}
-  .hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .role{margin-top:12px;font-size:clamp(1rem,2.6vw,1.25rem);color:var(--muted)}
-  .hero .bio{max-width:640px;margin:20px auto 0;color:var(--muted)}
-  .btns{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .avatar::after{
+    content:""; position:absolute; right:4px; bottom:10px; width:20px; height:20px;
+    border-radius:50%; background:#00c853; border:3.5px solid var(--col);
+  }
+  .avatar small{position:absolute; bottom:16px; font-size:8px; letter-spacing:.2em;
+    color:rgba(255,255,255,.55); font-family:"JetBrains Mono",monospace; font-weight:500}
+  .clocks{display:flex; justify-content:flex-end; gap:8px; margin-top:16px; flex-wrap:wrap}
+  .clock{
+    display:inline-flex; align-items:center; gap:8px; padding:6px 12px;
+    border:1px solid var(--line); border-radius:99px; background:var(--chip);
+    font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.1em; color:var(--faint);
+  }
+  .clock b{color:var(--ink); font-weight:700; font-size:11.5px; letter-spacing:.04em}
+
+  h1{font-size:clamp(38px,7.5vw,52px); letter-spacing:-.04em; margin:30px 0 6px; font-weight:800; line-height:1.05}
+  h1 .name{
+    background:linear-gradient(92deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .role{color:var(--muted); font-size:16.5px; margin:0; font-weight:600}
+  .role b{color:var(--ink)}
+  .meta{display:flex; flex-wrap:wrap; gap:10px 22px; margin:20px 0 24px; color:var(--muted); font-size:14px; font-weight:600}
+  .meta span{display:inline-flex; align-items:center; gap:8px}
+  .meta .ic{
+    width:28px; height:28px; border-radius:9px; display:grid; place-items:center; flex:none;
+    background:color-mix(in srgb,var(--accent) 12%,transparent); color:var(--accent);
+  }
+  .meta .ic.blue{background:color-mix(in srgb,var(--accent-2) 12%,transparent); color:var(--accent-2)}
+  .meta svg{width:15px; height:15px}
+  .meta b{color:var(--ink); font-family:"JetBrains Mono",monospace; font-size:13px}
+  .meta .live-dot{width:7px; height:7px; border-radius:50%; background:#00c853; display:inline-block}
+
+  .btns{display:flex; flex-wrap:wrap; gap:10px}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;
-    text-decoration:none;font-weight:600;font-size:.98rem;transition:transform .15s,box-shadow .15s;
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    font-size:14.5px; font-weight:800; padding:12px 20px; border-radius:99px;
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    box-shadow:var(--shadow);
+    transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
   }
-  .btn:hover{transform:translateY(-2px)}
-  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;
-    box-shadow:0 10px 30px rgba(99,102,241,.4)}
-  .btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
-  section{padding:52px 0 8px}
-  h2{font-size:1.7rem;margin-bottom:8px}
-  h2 .bar{display:block;width:56px;height:4px;border-radius:4px;margin-top:10px;
-    background:linear-gradient(90deg,var(--accent),var(--pink))}
-  .sub{color:var(--muted);margin-bottom:28px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .btn:hover{transform:translateY(-2px); background:var(--hover); box-shadow:var(--shadow-lg)}
+  .btn .arr{transition:transform .18s ease}
+  .btn:hover .arr{transform:translateX(3px)}
+  .btn.solid{
+    background:linear-gradient(135deg,#0d1b2e,#05090f); color:#fff; border-color:#05090f;
+  }
+  .btn.solid:hover{background:linear-gradient(135deg,#12263f,#071018)}
+  .btn svg{width:15px; height:15px}
+
+  .bio{color:var(--muted); font-size:16.5px; line-height:1.7; margin:28px 0 0; max-width:60ch; font-weight:500}
+  .bio b{color:var(--ink); font-weight:800;
+    background:linear-gradient(transparent 62%,rgba(0,200,83,.30) 62%); padding:0 2px}
+  .socials{display:flex; flex-wrap:wrap; gap:8px; margin-top:24px}
+  .socials a{
+    display:inline-flex; align-items:center; gap:7px; text-decoration:none;
+    color:var(--muted); font-size:13.5px; font-weight:700; padding:8px 14px; min-height:38px;
+    border:1px solid var(--line); border-radius:99px; background:var(--chip);
+    transition:color .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .socials a:hover{color:var(--ink); border-color:var(--faint); transform:translateY(-1px)}
+  .socials svg{width:15px; height:15px}
+
+  /* currently building — dark feature card */
+  .now-card{
+    margin-top:32px; display:flex; align-items:center; gap:18px; text-decoration:none;
+    border-radius:18px; padding:20px 22px; color:#fff; position:relative; overflow:hidden;
+    background:
+      radial-gradient(420px 200px at 100% 0%, rgba(56,189,248,.35), transparent 60%),
+      radial-gradient(360px 200px at 0% 120%, rgba(0,200,83,.30), transparent 60%),
+      linear-gradient(135deg,#0d1b2e,#05090f);
+    box-shadow:var(--shadow-lg);
+    transition:transform .2s ease;
+  }
+  .now-card:hover{transform:translateY(-2px)}
+  .pulse-dot{
+    width:58px; height:58px; border-radius:50%; flex:none;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+    display:grid; place-items:center; position:relative;
+  }
+  .pulse-dot::before{content:""; width:13px; height:13px; border-radius:50%;
+    background:#38bdf8; box-shadow:0 0 18px rgba(56,189,248,.9)}
+  .pulse-dot::after{
+    content:""; position:absolute; inset:0; border-radius:50%;
+    border:1px solid rgba(56,189,248,.55); animation:ring 2.4s ease-out infinite;
+  }
+  @keyframes ring{0%{transform:scale(.72);opacity:.9}100%{transform:scale(1.08);opacity:0}}
+  .now-card .k{font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.16em;
+    color:#7dd3fc; display:flex; align-items:center; gap:7px; text-transform:uppercase}
+  .now-card .k i{width:7px; height:7px; border-radius:50%; background:#38bdf8; display:inline-block}
+  .now-card .t{font-family:"Sora",sans-serif; font-weight:800; font-size:18px; margin:4px 0 3px; letter-spacing:-.01em}
+  .now-card .d{color:rgba(255,255,255,.68); font-size:13.5px; line-height:1.55; font-weight:500}
+  .now-card .go{
+    margin-left:auto; flex:none; width:44px; height:44px; border-radius:50%;
+    background:#2ee59d; color:#04120a; display:grid; place-items:center; font-size:18px; font-weight:800;
+    transition:transform .2s ease;
+  }
+  .now-card:hover .go{transform:translateX(4px)}
+
+  /* stats strip */
+  .stats{
+    margin-top:18px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+  }
+  .stat{background:var(--col); padding:18px 16px; text-align:center}
+  .stat .v{font-family:"Sora",sans-serif; font-weight:800; font-size:25px; letter-spacing:-.03em}
+  .stat .v em{font-style:normal; color:var(--accent)}
+  .stat .l{font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:.14em;
+    color:var(--faint); text-transform:uppercase; margin-top:5px; line-height:1.5}
+
+  /* marquee */
+  .marquee{
+    overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:13px 0; background:var(--chip);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  }
+  .marquee .track{display:flex; width:max-content; animation:scroll 26s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .marquee .seq{
+    font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:.18em;
+    color:var(--muted); white-space:nowrap; padding-right:8px;
+  }
+  .marquee .seq b{color:var(--accent); font-weight:700}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- tools ---------- */
+  .tools-label{
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.22em;
+    color:var(--muted); margin:0 0 20px; display:flex; align-items:center; gap:14px;
+  }
+  .tools-label::after{content:""; flex:1; height:1px; background:var(--line)}
+  .tools{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px}
+  .tool{
+    display:flex; align-items:center; gap:12px; padding:14px;
+    border:1px solid var(--line); border-radius:15px; background:var(--card);
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .tool:hover{transform:translateY(-3px); border-color:color-mix(in srgb,var(--c) 55%,var(--line)); box-shadow:var(--shadow)}
+  .tool i{
+    width:40px; height:40px; border-radius:11px; flex:none; display:grid; place-items:center;
+    font-style:normal; font-family:"Sora",sans-serif; font-weight:800; font-size:13px;
+    color:var(--c); background:color-mix(in srgb,var(--c) 13%,transparent);
+  }
+  .tool b{display:block; font-size:14px; font-weight:800; letter-spacing:-.01em}
+  .tool small{display:block; color:var(--faint); font-size:11.5px; font-weight:600; margin-top:1px}
+
+  /* ---------- section heads ---------- */
+  .kicker{
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.2em;
+    color:var(--accent); margin:0 0 10px; text-transform:uppercase; font-weight:700;
+  }
+  .head{display:flex; align-items:center; justify-content:space-between; gap:16px}
+  .head h2{font-size:clamp(28px,5.5vw,36px); letter-spacing:-.035em; margin:0; font-weight:800}
+  .head .count{
+    font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--muted); white-space:nowrap;
+    border:1px solid var(--line); background:var(--chip); padding:6px 12px; border-radius:99px;
+  }
+  .sub{color:var(--muted); font-size:15.5px; line-height:1.65; margin:12px 0 0; font-weight:500}
+
+  /* ---------- project cards ---------- */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:30px}
   .card{
-    background:linear-gradient(160deg,var(--card2),var(--card));
-    border:1px solid var(--line);border-radius:18px;padding:26px;
-    transition:transform .15s,border-color .15s;
+    border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--card);
+    box-shadow:var(--shadow); display:flex; flex-direction:column;
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
   }
-  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
-  .card .icon{font-size:1.9rem;margin-bottom:12px}
-  .card h3{font-size:1.15rem;margin-bottom:6px}
-  .card h3 a{color:var(--text);text-decoration:none}
-  .card h3 a:hover{color:var(--accent)}
-  .card p{color:var(--muted);font-size:.96rem}
-  .card .url{margin-top:14px;font-size:.9rem}
-  .card .url a{color:var(--accent);text-decoration:none;font-weight:600}
-  .tags{display:flex;flex-wrap:wrap;gap:10px}
-  .tag{
-    padding:8px 16px;border-radius:999px;border:1px solid var(--line);
-    background:var(--card);font-size:.92rem;color:var(--text);
+  .card:hover{transform:translateY(-5px); box-shadow:var(--shadow-lg);
+    border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+  .shot{position:relative; height:212px; overflow:hidden; flex:none}
+  .badge{
+    position:absolute; top:14px; left:14px; z-index:2;
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,.92); color:#0b1220; font-family:"JetBrains Mono",monospace;
+    font-size:10.5px; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:99px;
+    box-shadow:0 2px 10px rgba(11,18,32,.14); backdrop-filter:blur(4px);
   }
-  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .contact-grid a.card{display:block;text-decoration:none;color:var(--text)}
+  .badge i{width:7px; height:7px; border-radius:50%; background:#00c853}
+  .badge.blue i{background:#29b6f6}
+
+  /* CSS mock previews */
+  .mock{position:absolute; inset:34px 24px 0; background:#fff; border-radius:12px 12px 0 0;
+    box-shadow:0 18px 40px rgba(11,18,32,.20); padding:15px; color:#0b1220; overflow:hidden;
+    transition:transform .3s cubic-bezier(.22,.8,.3,1)}
+  .card:hover .mock{transform:translateY(-6px)}
+  .mock .bar-row{display:flex; gap:5px; margin-bottom:13px; align-items:center}
+  .mock .bar-row i{width:8px; height:8px; border-radius:50%; background:#e0e0e0}
+  .mock .bar-row i:first-child{background:#ff5f57}.mock .bar-row i:nth-child(2){background:#febc2e}.mock .bar-row i:nth-child(3){background:#28c840}
+  .mock .bar-row .url{margin-left:8px; font-family:"JetBrains Mono",monospace; font-size:9px;
+    color:#94a3b8; background:#f1f5f9; padding:3px 10px; border-radius:99px}
+  .mock .big{font-family:"Sora",sans-serif; font-weight:800; letter-spacing:-.03em; font-size:19px; line-height:1.18}
+  .mock .line{height:7px; border-radius:4px; background:#e8edf3; margin-top:9px}
+  .mock .pill{display:inline-block; margin-top:13px; background:#0b1220; color:#fff; font-size:10.5px;
+    font-weight:700; padding:6px 13px; border-radius:99px}
+  .plans{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:13px}
+  .plan{border:1px solid #e4e9f0; border-radius:9px; padding:10px}
+  .plan.hot{border-color:#0b1220; background:#0b1220; color:#fff}
+  .plan .p{font-family:"Sora",sans-serif; font-weight:800; font-size:14.5px}
+  .plan .n{font-size:9px; letter-spacing:.08em; color:#94a3b8; margin-bottom:4px; font-weight:700}
+  .plan.hot .n{color:#7dd3a8}
+  .rows{margin-top:6px}
+  .rows .r{display:flex; justify-content:space-between; align-items:center;
+    padding:8.5px 0; border-bottom:1px solid #eef2f7; font-size:11.5px; font-weight:700}
+  .rows .r:last-child{border-bottom:0}
+  .rows .r span{color:#00a152; font-family:"JetBrains Mono",monospace; font-size:9.5px;
+    background:#e6f8ee; padding:3px 8px; border-radius:99px}
+  .search{display:flex; align-items:center; gap:8px; border:1.5px solid #0b1220; border-radius:99px;
+    padding:9px 8px 9px 15px; font-family:"JetBrains Mono",monospace; font-size:12px; margin-top:8px}
+  .search b{margin-left:auto; background:#00c853; color:#fff; border-radius:99px; padding:5px 13px; font-size:10px}
+  .tlds{display:flex; gap:6px; margin-top:13px; flex-wrap:wrap}
+  .tlds span{border:1px solid #e4e9f0; border-radius:99px; padding:4px 11px; font-size:10.5px;
+    font-family:"JetBrains Mono",monospace; font-weight:600}
+  .pay{display:flex; align-items:center; gap:14px; margin-top:10px}
+  .pay .amt{font-family:"Sora",sans-serif; font-size:28px; font-weight:800; letter-spacing:-.03em}
+  .pay .ok{background:#e2136e; color:#fff; font-weight:800; font-size:11px; padding:8px 15px; border-radius:99px;
+    box-shadow:0 6px 16px rgba(226,19,110,.35)}
+
+  .card-body{padding:22px; display:flex; flex-direction:column; flex:1}
+  .card-body h3{margin:0; font-size:18.5px; letter-spacing:-.02em; font-weight:800;
+    display:flex; justify-content:space-between; align-items:center; gap:10px}
+  .card-body h3 svg{width:16px; height:16px; color:var(--faint); flex:none}
+  .card-body p{color:var(--muted); font-size:14.5px; line-height:1.65; margin:10px 0 0; flex:1; font-weight:500}
+  .built{font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--faint); margin:20px 0 9px}
+  .tags{display:flex; flex-wrap:wrap; gap:7px; align-items:center}
+  .tag-chip{
+    font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:99px;
+    border:1px solid var(--line); background:var(--chip); display:inline-flex; gap:6px; align-items:center;
+  }
+  .tag-chip i{width:7px; height:7px; border-radius:2px}
+  .open{
+    margin-left:auto; text-decoration:none; font-size:13px; font-weight:800;
+    border:1px solid var(--line); border-radius:99px; padding:8px 15px; background:var(--card);
+    display:inline-flex; align-items:center; gap:5px; min-height:36px;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .open:hover{background:var(--ink); color:var(--col); border-color:var(--ink)}
+
+  /* ---------- services list ---------- */
+  .list{margin-top:28px; border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    background:var(--card); box-shadow:var(--shadow)}
+  .row{
+    display:flex; align-items:center; gap:18px; padding:22px; text-decoration:none;
+    transition:background .15s ease;
+  }
+  .row + .row{border-top:1px solid var(--line)}
+  .row:hover{background:var(--hover)}
+  .row .mark{
+    width:52px; height:52px; border-radius:15px; flex:none; color:#fff;
+    display:grid; place-items:center; font-family:"Sora",sans-serif; font-weight:800;
+    font-size:15px; letter-spacing:-.01em; box-shadow:0 8px 20px rgba(11,18,32,.18);
+  }
+  .row .mark.m1{background:linear-gradient(140deg,#00c853,#007a4d)}
+  .row .mark.m2{background:linear-gradient(140deg,#38bdf8,#2563eb)}
+  .row .mark.m3{background:linear-gradient(140deg,#fbbf24,#f97316)}
+  .row .name{font-family:"Sora",sans-serif; font-weight:800; font-size:16.5px; letter-spacing:-.015em;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .row .name .price{font-family:"JetBrains Mono",monospace; font-weight:700; font-size:10.5px;
+    color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent);
+    padding:4px 10px; border-radius:99px}
+  .row .url{font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--faint); margin-top:3px}
+  .row .desc{color:var(--muted); font-size:13.5px; margin-top:4px; line-height:1.55; font-weight:500}
+  .row .arrow{
+    margin-left:auto; flex:none; width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--line); display:grid; place-items:center; font-size:15px; color:var(--muted);
+    transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease;
+  }
+  .row:hover .arrow{background:var(--accent); border-color:var(--accent); color:#fff; transform:rotate(45deg)}
+
+  /* ---------- now timeline ---------- */
+  .now-list{list-style:none; margin:30px 0 0; padding:0; position:relative}
+  .now-list::before{content:""; position:absolute; left:5px; top:10px; bottom:10px;
+    width:2px; border-radius:2px;
+    background:linear-gradient(var(--accent),var(--accent-2),transparent)}
+  .now-list li{
+    position:relative; padding:0 0 22px 34px; font-size:15.5px; line-height:1.6; font-weight:600;
+  }
+  .now-list li:last-child{padding-bottom:2px}
+  .now-list li::before{
+    content:""; position:absolute; left:0; top:6px; width:12px; height:12px; border-radius:50%;
+    background:var(--col); border:3px solid var(--accent);
+  }
+  .now-list li:nth-child(2)::before{border-color:#38bdf8}
+  .now-list li:nth-child(3)::before{border-color:var(--pink)}
+  .now-list li:nth-child(4)::before{border-color:#f59e0b}
+  .now-list li:nth-child(5)::before{border-color:#8b5cf6}
+
+  /* ---------- contact card ---------- */
+  .contact-card{
+    border-radius:22px; padding:38px 34px; color:#fff; position:relative; overflow:hidden;
+    background:
+      radial-gradient(480px 240px at 100% -10%, rgba(37,99,235,.5), transparent 60%),
+      radial-gradient(420px 240px at 0% 115%, rgba(0,200,83,.38), transparent 60%),
+      linear-gradient(135deg,#0d1b2e,#05090f);
+    box-shadow:var(--shadow-lg);
+  }
+  .contact-card::before{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.4px);
+    background-size:22px 22px;
+    -webkit-mask-image:linear-gradient(90deg,#000,transparent 70%);
+            mask-image:linear-gradient(90deg,#000,transparent 70%);
+  }
+  .contact-card > *{position:relative}
+  .contact-card .kicker{color:#2ee59d}
+  .contact-card h2{font-size:clamp(30px,6vw,40px); letter-spacing:-.035em; margin:0; font-weight:800}
+  .contact-card .sub{color:rgba(255,255,255,.72); max-width:52ch}
+  .contact-card .btns{margin-top:28px}
+  .contact-card .btn{border-color:rgba(255,255,255,.22); background:rgba(255,255,255,.07); color:#fff}
+  .contact-card .btn:hover{background:rgba(255,255,255,.14)}
+  .contact-card .btn.solid{background:#2ee59d; border-color:#2ee59d; color:#04120a}
+  .contact-card .btn.solid:hover{background:#4be8ab}
+
   footer{
-    margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;
-    text-align:center;color:var(--muted);font-size:.94rem;
+    border-top:1px solid var(--line); padding:24px 28px 34px;
+    display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; align-items:center;
+    font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--muted);
   }
-  footer .sig{
-    display:inline-block;margin-bottom:14px;padding:6px 18px;
-    border:2px solid #fff;border-radius:8px;color:#fff;font-weight:700;letter-spacing:1px;
+  footer .links{display:flex; gap:20px}
+  footer a{text-decoration:none; padding:4px 0; font-weight:600}
+  footer a:hover{color:var(--accent)}
+
+  /* scroll reveal */
+  .reveal{transform:translateY(18px);
+    transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+  .reveal.in{transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none}
+    .hero > *{animation:none}
+    .banner h2 .cursor,.pulse-dot::after,.banner .status i{animation:none}
+    .marquee .track{animation:none}
+    html{scroll-behavior:auto}
+    .card,.tool,.btn,.now-card,.mock{transition:none}
+  }
+  @media (max-width:640px){
+    .bar{padding:0 16px}
+    .logo span{display:none}
+    nav a{padding:8px 8px; font-size:13.5px}
+    .nav-sep{margin:0 4px}
+    section{padding:40px 18px}
+    .hero{padding-top:18px}
+    .banner{height:196px; padding:24px 20px; border-radius:17px}
+    .banner .chips{display:none}
+    .banner .tag{right:16px; bottom:14px}
+    .avatar{width:92px; height:92px; font-size:37px; bottom:-32px; left:16px}
+    .avatar::after{width:17px; height:17px; right:2px; bottom:8px}
+    .clocks{margin-top:42px}
+    .stats{grid-template-columns:1fr 1fr}
+    .tools{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:1fr}
+    .shot{height:206px}
+    .now-card{padding:18px}
+    .now-card .go{display:none}
+    .contact-card{padding:30px 22px}
+    .row{padding:18px}
+    .row .mark{width:46px; height:46px; border-radius:13px}
   }
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
+  <div class="bar">
+    <a class="logo" href="#top"><span class="mark">R<i>.</i></span>rafi <span>/ HOST NEED</span></a>
     <nav>
-      <div class="logo">RAFI<span>xT</span></div>
-      <div class="links">
-        <a href="#websites">Websites</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <a href="#projects">Projects</a>
+      <a href="#now">Now</a>
+      <a href="#contact">Contact</a>
+      <span class="nav-sep"></span>
+      <button id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
+<div class="col" id="top">
 
-  <div class="hero">
-    <div class="avatar">R</div>
-    <h1>Hi, I'm <span class="grad">RAFIxT</span></h1>
-    <p class="role">Founder of HOST NEED · Python &amp; Laravel Developer</p>
-    <p class="bio">
-      I build and run online services — web hosting, domains, free &amp; paid
-      subdomains and bulk SMS — and I love making fun open-source tools
-      that run right on your phone.
-    </p>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="banner">
+      <div class="banner-clip" aria-hidden="true"></div>
+      <div class="status"><i></i>ALL SYSTEMS LIVE</div>
+      <h2>HOST<span class="dot">.</span> <span class="grad">BUILD.</span> SHIP<span class="cursor">_</span></h2>
+      <div class="chips" aria-hidden="true">
+        <span>Laravel 12</span>
+        <span>WHM API</span>
+        <span>bKash</span>
+      </div>
+      <div class="tag">BDIX HOSTING · BANGLADESH</div>
+      <div class="avatar" aria-hidden="true">R</div>
+    </div>
+    <div class="clocks">
+      <span class="clock">YOUR <b id="yourTime">--:--:--</b></span>
+      <span class="clock">MY · DHAKA <b id="myTime">--:--:--</b></span>
+    </div>
+
+    <h1>Hi, I'm <span class="name">Rafi.</span></h1>
+    <p class="role">Founder of <b>HOST NEED</b> — hosting builder</p>
+
+    <div class="meta">
+      <span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        Bangladesh
+      </span>
+      <span>
+        <span class="ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg></span>
+        <b>nsz9.top</b> live now <span class="live-dot" aria-hidden="true"></span>
+      </span>
+    </div>
+
     <div class="btns">
-      <a class="btn primary" href="https://hostneed.com" target="_blank" rel="noopener">🌐 Visit HOST NEED</a>
-      <a class="btn ghost" href="https://github.com/rafixt" target="_blank" rel="noopener">🐙 GitHub</a>
-      <a class="btn ghost" href="https://instagram.com/hostneed" target="_blank" rel="noopener">📸 Instagram</a>
+      <a class="btn solid" href="https://instagram.com/hostneed" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18.4 7c.4-.3-.1-.5-.6-.2L7.3 13.4 2.8 12c-1-.3-1-1 .2-1.4l17.7-6.8c.8-.3 1.5.2 1.2.8Z"/></svg>
+        Message me
+      </a>
+      <a class="btn" href="#projects">See what I've built <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+
+    <p class="bio">
+      I run <b>HOST NEED</b> and build the platform behind it myself — a custom hosting
+      system with its own store, client &amp; admin panels, domain registration and
+      bKash payments. I like shipping real things for real customers, then making
+      them faster and simpler, one batch at a time. I also run a subdomain service (free &amp; paid subdomains) and a bulk SMS platform.
+    </p>
+
+    <div class="socials">
+      <a href="https://nsz9.top" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>
+        nsz9.top
+      </a>
+      <a href="https://instagram.com/hostneed" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18.4 7c.4-.3-.1-.5-.6-.2L7.3 13.4 2.8 12c-1-.3-1-1 .2-1.4l17.7-6.8c.8-.3 1.5.2 1.2.8Z"/></svg>
+        @hostneed
+      </a>
+      <a href="mailto:support@hostneed.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+        Support
+      </a>
+    </div>
+
+    <a class="now-card" href="https://nsz9.top" target="_blank" rel="noopener">
+      <div class="pulse-dot" aria-hidden="true"></div>
+      <div>
+        <div class="k"><i></i>Currently building</div>
+        <div class="t">HOST NEED platform</div>
+        <div class="d">My own Laravel hosting platform — store, billing, domains and auto-provisioning in one place.</div>
+      </div>
+      <div class="go" aria-hidden="true">→</div>
+    </a>
+
+    <div class="stats">
+      <div class="stat"><div class="v">04</div><div class="l">Projects<br>built</div></div>
+      <div class="stat"><div class="v">04</div><div class="l">Domain<br>registrars</div></div>
+      <div class="stat"><div class="v">৳189<em>+</em></div><div class="l">Hosting<br>per month</div></div>
+      <div class="stat"><div class="v">9–11</div><div class="l">Support hours<br>BD time</div></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span class="seq">BDIX HOSTING <b>✦</b> DOMAINS <b>✦</b> RESELLER HOSTING <b>✦</b> BKASH PAYMENTS <b>✦</b> AUTO SETUP <b>✦</b> CPANEL / WHM <b>✦</b> BANGLA SUPPORT <b>✦</b>&nbsp;</span>
+      <span class="seq">BDIX HOSTING <b>✦</b> DOMAINS <b>✦</b> RESELLER HOSTING <b>✦</b> BKASH PAYMENTS <b>✦</b> AUTO SETUP <b>✦</b> CPANEL / WHM <b>✦</b> BANGLA SUPPORT <b>✦</b>&nbsp;</span>
     </div>
   </div>
 
-  <section id="websites">
-    <h2>🌐 Running Websites<span class="bar"></span></h2>
-    <p class="sub">Live platforms I own and operate.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="icon">🖥️</div>
-        <h3><a href="https://hostneed.com" target="_blank" rel="noopener">HOST NEED</a></h3>
-        <p>Web hosting services — shared hosting, reseller hosting, domains and more, at affordable prices with friendly support.</p>
-        <p class="url"><a href="https://hostneed.com" target="_blank" rel="noopener">hostneed.com →</a></p>
-      </div>
-      <div class="card">
-        <div class="icon">🔗</div>
-        <h3><a href="https://sub.zxtbd.top" target="_blank" rel="noopener">ZXT Subdomain</a></h3>
-        <p>Subdomain selling website — get your own free or paid subdomain in minutes and point it anywhere.</p>
-        <p class="url"><a href="https://sub.zxtbd.top" target="_blank" rel="noopener">sub.zxtbd.top →</a></p>
-      </div>
-      <div class="card">
-        <div class="icon">📩</div>
-        <h3><a href="https://sms.zxtbd.top" target="_blank" rel="noopener">ZXT SMS</a></h3>
-        <p>Bulk SMS service — fast, reliable message delivery for businesses, shops and developers.</p>
-        <p class="url"><a href="https://sms.zxtbd.top" target="_blank" rel="noopener">sms.zxtbd.top →</a></p>
-      </div>
+  <!-- TOOLS -->
+  <section class="reveal">
+    <p class="tools-label">TOOLS I WORK WITH</p>
+    <div class="tools">
+      <span class="tool" style="--c:#ff2d20"><i>La</i><span><b>Laravel</b><small>Framework</small></span></span>
+      <span class="tool" style="--c:#777bb4"><i>php</i><span><b>PHP</b><small>Language</small></span></span>
+      <span class="tool" style="--c:#00758f"><i>My</i><span><b>MySQL</b><small>Database</small></span></span>
+      <span class="tool" style="--c:#d9a400"><i>JS</i><span><b>JavaScript</b><small>Language</small></span></span>
+      <span class="tool" style="--c:#0ea5c9"><i>Tw</i><span><b>Tailwind</b><small>Styling</small></span></span>
+      <span class="tool" style="--c:#ff6c2c"><i>cP</i><span><b>cPanel / WHM</b><small>Servers</small></span></span>
+      <span class="tool" style="--c:#e2136e"><i>bK</i><span><b>bKash</b><small>Payments</small></span></span>
+      <span class="tool" style="--c:#f6821f"><i>Cf</i><span><b>Cloudflare</b><small>DNS &amp; CDN</small></span></span>
+      <span class="tool" style="--c:#6b7280"><i>Gh</i><span><b>GitHub</b><small>Code</small></span></span>
+      <span class="tool" style="--c:#00a86b"><i>BD</i><span><b>BDIX Servers</b><small>Network</small></span></span>
     </div>
   </section>
 
-  <section id="services">
-    <h2>🚀 What I Do<span class="bar"></span></h2>
-    <p class="sub">Services and skills.</p>
-    <div class="grid">
-      <div class="card"><div class="icon">🖥️</div><h3>Web Hosting</h3>
-        <p>Shared, reseller and BDIX hosting with cPanel, instant setup and support.</p></div>
-      <div class="card"><div class="icon">🌍</div><h3>Domains &amp; Subdomains</h3>
-        <p>Domain registration and management, plus free &amp; paid subdomains.</p></div>
-      <div class="card"><div class="icon">📩</div><h3>Bulk SMS</h3>
-        <p>High-volume SMS delivery with an easy panel for campaigns and alerts.</p></div>
-      <div class="card"><div class="icon">🐍</div><h3>Python Tools</h3>
-        <p>Terminal animations, ASCII art and automation scripts for Android/Termux.</p></div>
-      <div class="card"><div class="icon">🛠️</div><h3>Web Development</h3>
-        <p>Building and maintaining web platforms with PHP, Laravel and MySQL.</p></div>
-      <div class="card"><div class="icon">🤝</div><h3>Support</h3>
-        <p>Friendly, fast customer support for every service I run.</p></div>
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <p class="kicker">01 — Featured</p>
+    <div class="head">
+      <h2>Things I've built</h2>
+      <span class="count">04 projects</span>
     </div>
-    <div style="height:26px"></div>
-    <div class="tags">
-      <span class="tag">PHP</span><span class="tag">Laravel</span>
-      <span class="tag">Python</span><span class="tag">MySQL</span>
-      <span class="tag">cPanel / WHM</span><span class="tag">WHMCS</span>
-      <span class="tag">Linux</span><span class="tag">Git &amp; GitHub</span>
-      <span class="tag">Termux</span>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="shot" style="background:linear-gradient(150deg,#dcf5e5,#a9e5c3)">
+          <span class="badge"><i></i>Live</span>
+          <div class="mock">
+            <div class="bar-row"><i></i><i></i><i></i><span class="url">nsz9.top</span></div>
+            <div class="big">Fast BDIX hosting,<br>honest prices.</div>
+            <div class="plans">
+              <div class="plan"><div class="n">STARTER</div><div class="p">৳189</div></div>
+              <div class="plan hot"><div class="n">STANDARD</div><div class="p">৳349</div></div>
+              <div class="plan"><div class="n">BUSINESS</div><div class="p">৳599</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>HOST NEED Store
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>
+          </h3>
+          <p>The public face of HOST NEED on nsz9.top — hosting plans, cart and checkout, built from scratch instead of renting a template.</p>
+          <div class="built">Built with</div>
+          <div class="tags">
+            <span class="tag-chip"><i style="background:#ff2d20"></i>Laravel</span>
+            <span class="tag-chip"><i style="background:#38bdf8"></i>Tailwind</span>
+            <a class="open" href="https://nsz9.top" target="_blank" rel="noopener">Open →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot" style="background:linear-gradient(150deg,#dbeafe,#a9cdf5)">
+          <span class="badge"><i></i>Live</span>
+          <div class="mock">
+            <div class="bar-row"><i></i><i></i><i></i><span class="url">client area</span></div>
+            <div class="big" style="font-size:16px">Client area</div>
+            <div class="rows">
+              <div class="r">Hosting service <span>ACTIVE</span></div>
+              <div class="r">Domain <span>ACTIVE</span></div>
+              <div class="r">Invoice <span>PAID</span></div>
+              <div class="r">Support ticket <span>OPEN</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Client &amp; Admin Panel
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>
+          </h3>
+          <p>Services, invoices, tickets and renewals for customers — and a full admin side with staff roles, offers and settings for me.</p>
+          <div class="built">Built with</div>
+          <div class="tags">
+            <span class="tag-chip"><i style="background:#ff2d20"></i>Laravel</span>
+            <span class="tag-chip"><i style="background:#00758f"></i>MySQL</span>
+            <span class="tag-chip"><i style="background:#ff6c2c"></i>WHM API</span>
+            <a class="open" href="https://nsz9.top" target="_blank" rel="noopener">Open →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot" style="background:linear-gradient(150deg,#fef3c7,#fcd9a0)">
+          <span class="badge"><i></i>Live</span>
+          <div class="mock">
+            <div class="bar-row"><i></i><i></i><i></i><span class="url">domains</span></div>
+            <div class="big" style="font-size:16px">Find your domain</div>
+            <div class="search">yourname <b>Search</b></div>
+            <div class="tlds"><span>.com</span><span>.net</span><span>.top</span><span>.xyz</span><span>.online</span></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Domain System</h3>
+          <p>Search, register and manage domains inside the same panel — wired to four registrars, with auto-renew you switch on per domain.</p>
+          <div class="built">Built with</div>
+          <div class="tags">
+            <span class="tag-chip"><i style="background:#777bb4"></i>PHP</span>
+            <span class="tag-chip"><i style="background:#111"></i>Registrar APIs</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot" style="background:linear-gradient(150deg,#fce7f1,#f6b8d2)">
+          <span class="badge blue"><i></i>Payments</span>
+          <div class="mock">
+            <div class="bar-row"><i></i><i></i><i></i><span class="url">checkout</span></div>
+            <div class="big" style="font-size:16px">Pay with bKash</div>
+            <div class="pay">
+              <div class="amt">৳349</div>
+              <div class="ok">Pay now</div>
+            </div>
+            <div class="line" style="width:72%"></div>
+            <div class="line" style="width:48%"></div>
+            <span class="pill">Auto setup after payment</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>bKash Auto Payment</h3>
+          <p>Customers pay by bKash or from balance, and the hosting account is provisioned automatically through WHM — no manual setup.</p>
+          <div class="built">Built with</div>
+          <div class="tags">
+            <span class="tag-chip"><i style="background:#e2136e"></i>bKash</span>
+            <span class="tag-chip"><i style="background:#ff6c2c"></i>WHM API</span>
+          </div>
+        </div>
+      </article>
+
     </div>
   </section>
 
-  <section id="projects">
-    <h2>📱 Termux Projects<span class="bar"></span></h2>
+  <!-- SERVICES -->
+  <section class="reveal">
+    <p class="kicker">02 — What I run</p>
+    <div class="head">
+      <h2>HOST NEED services</h2>
+      <span class="count">06 services</span>
+    </div>
+    <p class="sub">Hosting built for Bangladesh — BDIX speed, bKash payments, support in Bangla.</p>
+
+    <div class="list">
+      <a class="row" href="https://nsz9.top" target="_blank" rel="noopener">
+        <div class="mark m1">HN</div>
+        <div>
+          <div class="name">Web Hosting <span class="price">from ৳189/mo</span></div>
+          <div class="url">nsz9.top</div>
+          <div class="desc">BDIX shared hosting with cPanel, free setup and instant activation.</div>
+        </div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="row" href="https://nsz9.top" target="_blank" rel="noopener">
+        <div class="mark m2">RS</div>
+        <div>
+          <div class="name">Reseller Hosting</div>
+          <div class="url">nsz9.top</div>
+          <div class="desc">Sell hosting under your own name, with WHM access and full control.</div>
+        </div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="row" href="https://nsz9.top" target="_blank" rel="noopener">
+        <div class="mark m3">.top</div>
+        <div>
+          <div class="name">Domain Registration</div>
+          <div class="url">nsz9.top</div>
+          <div class="desc">Register and manage domains from the same client panel as your hosting.</div>
+        </div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+
+      <a class="row" href="https://hostneed.com" target="_blank" rel="noopener">
+        <div class="mark m1">HN</div>
+        <div>
+          <div class="name">HOST NEED Website</div>
+          <div class="url">hostneed.com</div>
+          <div class="desc">Main website for HOST NEED hosting, domains and support.</div>
+        </div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="row" href="https://sub.zxtbd.top" target="_blank" rel="noopener">
+        <div class="mark m2">SUB</div>
+        <div>
+          <div class="name">Subdomain Selling</div>
+          <div class="url">sub.zxtbd.top</div>
+          <div class="desc">Get your own free or paid subdomain in minutes and point it anywhere.</div>
+        </div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="row" href="https://sms.zxtbd.top" target="_blank" rel="noopener">
+        <div class="mark m3">SMS</div>
+        <div>
+          <div class="name">ZXT SMS — Bulk SMS</div>
+          <div class="url">sms.zxtbd.top</div>
+          <div class="desc">Fast, reliable bulk SMS delivery for businesses, shops and developers.</div>
+        </div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- TERMUX PROJECTS -->
+  <section class="reveal">
+    <p class="kicker">Open source</p>
+    <div class="head">
+      <h2>Termux projects</h2>
+      <span class="count">05 repos</span>
+    </div>
     <p class="sub">Fun Python animations that run live inside Termux on Android.</p>
-    <div class="grid">
-      <div class="card"><div class="icon">🎬</div>
-        <h3><a href="https://github.com/rafixt/termux-video-ascii" target="_blank" rel="noopener">termux-video-ascii</a></h3>
-        <p>Play videos in Termux as dots and ASCII symbols.</p></div>
-      <div class="card"><div class="icon">🖼️</div>
-        <h3><a href="https://github.com/rafixt/termux-photo-ascii" target="_blank" rel="noopener">termux-photo-ascii</a></h3>
-        <p>Turn a photo into living coloured ASCII characters.</p></div>
-      <div class="card"><div class="icon">💗</div>
-        <h3><a href="https://github.com/rafixt/termux-hearts" target="_blank" rel="noopener">termux-hearts</a></h3>
-        <p>Glowing neon heart animations, pure Python.</p></div>
-      <div class="card"><div class="icon">🌹</div>
-        <h3><a href="https://github.com/rafixt/termux-flowers" target="_blank" rel="noopener">termux-flowers</a></h3>
-        <p>Blooming rose animations, pure Python.</p></div>
-      <div class="card"><div class="icon">✨</div>
-        <h3><a href="https://github.com/rafixt/termux-animations" target="_blank" rel="noopener">termux-animations</a></h3>
-        <p>Butterfly, globe and birthday animations.</p></div>
+    <div class="list">
+      <a class="row" href="https://github.com/rafixt/termux-video-ascii" target="_blank" rel="noopener">
+        <div class="mark m1">🎬</div>
+        <div><div class="name">termux-video-ascii</div>
+        <div class="desc">Play videos in Termux as dots and ASCII symbols.</div></div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="row" href="https://github.com/rafixt/termux-photo-ascii" target="_blank" rel="noopener">
+        <div class="mark m2">🖼️</div>
+        <div><div class="name">termux-photo-ascii</div>
+        <div class="desc">Turn a photo into living coloured ASCII characters.</div></div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="row" href="https://github.com/rafixt/termux-hearts" target="_blank" rel="noopener">
+        <div class="mark m3">💗</div>
+        <div><div class="name">termux-hearts</div>
+        <div class="desc">Glowing neon heart animations, pure Python.</div></div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="row" href="https://github.com/rafixt/termux-flowers" target="_blank" rel="noopener">
+        <div class="mark m1">🌹</div>
+        <div><div class="name">termux-flowers</div>
+        <div class="desc">Blooming rose animations, pure Python.</div></div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
+      <a class="row" href="https://github.com/rafixt/termux-animations" target="_blank" rel="noopener">
+        <div class="mark m2">✨</div>
+        <div><div class="name">termux-animations</div>
+        <div class="desc">Butterfly, globe and birthday animations.</div></div>
+        <div class="arrow" aria-hidden="true">↗</div>
+      </a>
     </div>
   </section>
 
-  <section id="contact">
-    <h2>📬 Contact<span class="bar"></span></h2>
-    <p class="sub">For hosting, domains, subdomains or SMS — reach out any time.</p>
-    <div class="contact-grid">
-      <a class="card" href="https://instagram.com/hostneed" target="_blank" rel="noopener">
-        <div class="icon">📸</div><h3>Instagram</h3><p>@hostneed</p></a>
-      <a class="card" href="mailto:support@hostneed.com">
-        <div class="icon">✉️</div><h3>Email</h3><p>support@hostneed.com</p></a>
-      <a class="card" href="https://hostneed.com" target="_blank" rel="noopener">
-        <div class="icon">🌐</div><h3>Website</h3><p>hostneed.com</p></a>
-      <a class="card" href="https://github.com/rafixt" target="_blank" rel="noopener">
-        <div class="icon">🐙</div><h3>GitHub</h3><p>github.com/rafixt</p></a>
+  <!-- NOW -->
+  <section id="now" class="reveal">
+    <p class="kicker">03 — Updated December 2026</p>
+    <div class="head"><h2>Now</h2></div>
+    <p class="sub">What I'm working on these days.</p>
+    <ul class="now-list">
+      <li>Polishing the HOST NEED platform — store, client panel and checkout, batch by batch</li>
+      <li>Making domain registration and renewal feel effortless for customers</li>
+      <li>Improving bKash payments and automatic account setup after payment</li>
+      <li>Keeping support fast and personal — real answers, in Bangla, 9am–11pm</li>
+      <li>Learning just enough design to make every page feel calm and clear</li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="contact-card">
+      <p class="kicker">04 — Contact</p>
+      <h2>Say hi</h2>
+      <p class="sub">Need hosting, a domain, a subdomain, bulk SMS — or want to talk about building your own platform?
+        My inbox is open, and I reply to everyone.</p>
+      <div class="btns">
+        <a class="btn solid" href="https://instagram.com/hostneed" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18.4 7c.4-.3-.1-.5-.6-.2L7.3 13.4 2.8 12c-1-.3-1-1 .2-1.4l17.7-6.8c.8-.3 1.5.2 1.2.8Z"/></svg>
+          @hostneed on Instagram
+        </a>
+        <a class="btn" href="mailto:support@hostneed.com" target="_blank" rel="noopener">support@hostneed.com</a>
+      </div>
     </div>
   </section>
 
   <footer>
-    <div class="sig">RAFIxT</div>
-    <p>© 2026 RAFIxT · HOST NEED · Made with ❤️</p>
+    <div>© <span id="year">2026</span> Rafi · HOST NEED. Built in Bangladesh.</div>
+    <div class="links">
+      <a href="https://hostneed.com" target="_blank" rel="noopener">hostneed.com</a>
+      <a href="https://github.com/rafixt" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:support@hostneed.com">Email</a>
+      <a href="https://instagram.com/hostneed" target="_blank" rel="noopener">Instagram</a>
+    </div>
   </footer>
 
 </div>
+
+<script>
+  // Live clocks: visitor time vs Dhaka time
+  function fmt(date, tz){
+    try{
+      return new Intl.DateTimeFormat("en-US",{
+        hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true, timeZone:tz
+      }).format(date).toUpperCase();
+    }catch(e){ return "--:--:--"; }
+  }
+  function tick(){
+    var now = new Date();
+    document.getElementById("yourTime").textContent = fmt(now, undefined);
+    document.getElementById("myTime").textContent = fmt(now, "Asia/Dhaka");
+  }
+  tick(); setInterval(tick, 1000);
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Theme toggle (session only)
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  // Reveal on scroll
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:.06});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+</script>
+<div style="position:fixed;right:14px;bottom:14px;z-index:40;border:2px solid #fff;border-radius:8px;padding:5px 16px;color:#fff;background:rgba(0,0,0,.55);font-weight:700;letter-spacing:1px;font-family:'JetBrains Mono',monospace">RAFIxT</div>
 </body>
 </html>
