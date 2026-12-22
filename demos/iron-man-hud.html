@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iron Man HUD — RAFIxT</title>
 <style>
-html,body{margin:0;height:100%;background:#02070d;overflow:hidden;font-family:monospace;color:#7fe7ff}
+html,body{margin:0;height:100%;background:#01050a;overflow:hidden;font-family:monospace;color:#7fe7ff}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .panel{position:fixed;z-index:9;border:1px solid rgba(80,220,255,.55);background:rgba(4,24,38,.55);padding:12px 16px;font-size:13px;line-height:1.7;backdrop-filter:blur(3px)}
 #tl{left:18px;top:18px}#tr{right:18px;top:18px;text-align:right}#bl{left:18px;bottom:18px}
 .sig{position:fixed;right:18px;bottom:18px;z-index:9;border:1.5px solid rgba(255,255,255,.85);border-radius:10px;padding:7px 16px;font:600 14px monospace;color:#fff;background:rgba(0,0,0,.35)}
 b{color:#d8f7ff}.warn{color:#ffb347}
+@media(max-width:640px){.panel{font-size:11px;padding:8px 10px}#bl{display:none}}
 </style>
 </head>
 <body>
@@ -25,33 +26,62 @@ let W,H,mx=.5,my=.5;
 function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}
 addEventListener('resize',rs);rs();
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+const parts=Array.from({length:160},()=>({x:Math.random(),y:Math.random(),s:.3+Math.random()}));
 let t=0;
 function ring(x,y,r,a0,a1,w,c){ctx.strokeStyle=c;ctx.lineWidth=w*devicePixelRatio;ctx.beginPath();ctx.arc(x,y,r,a0,a1);ctx.stroke()}
-function frame(){t+=.016;ctx.fillStyle='#02070d';ctx.fillRect(0,0,W,H);
-  const cx=W/2+(mx-.5)*W*.04,cy=H/2+(my-.5)*H*.04,R=Math.min(W,H)*.34,d=devicePixelRatio;
-  // grid dots
-  ctx.fillStyle='rgba(80,200,255,.16)';
-  for(let x=0;x<W;x+=44*d)for(let y=0;y<H;y+=44*d){ctx.beginPath();ctx.arc(x,y,1.3*d,0,6.283);ctx.fill()}
-  // rotating rings
-  ring(cx,cy,R,t,t+4.4,3,'#39d5ff');ring(cx,cy,R*.88,-t*1.4,-t*1.4+3.6,2,'#1b8fb8');
-  ring(cx,cy,R*.72,t*2.2,t*2.2+2.4,5,'#8ff1ff');ring(cx,cy,R*.55,-t*.8,-t*.8+5.2,2,'#39d5ff');
-  for(let i=0;i<60;i++){const a=i/60*6.283+t*.25,l=i%5?R*.03:R*.07;
-    ctx.strokeStyle='#5fe3ff';ctx.lineWidth=2*d;ctx.beginPath();
-    ctx.moveTo(cx+Math.cos(a)*R*1.04,cy+Math.sin(a)*R*1.04);
-    ctx.lineTo(cx+Math.cos(a)*(R*1.04+l),cy+Math.sin(a)*(R*1.04+l));ctx.stroke()}
-  // arc reactor core
-  const pulse=.9+.1*Math.sin(t*4);
+function frame(){t+=.016;const d=devicePixelRatio;
+  const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.7);
+  bg.addColorStop(0,'#04121f');bg.addColorStop(1,'#01050a');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const cx=W/2+(mx-.5)*W*.05,cy=H/2+(my-.5)*H*.05,R=Math.min(W,H)*.36;
+  // drifting particles
+  parts.forEach(p=>{p.y-=0.0006*p.s;if(p.y<0)p.y=1;
+    ctx.fillStyle='rgba(120,225,255,.5)';ctx.beginPath();ctx.arc(p.x*W,p.y*H,1.4*d*p.s,0,6.283);ctx.fill()});
+  // outer tick ring
+  for(let i=0;i<120;i++){const a=i/120*6.283+t*.18,l=i%10?R*.025:R*.06;
+    ctx.strokeStyle=i%10?'rgba(95,227,255,.55)':'#aef4ff';ctx.lineWidth=(i%10?1.5:2.5)*d;ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*R*1.08,cy+Math.sin(a)*R*1.08);
+    ctx.lineTo(cx+Math.cos(a)*(R*1.08+l),cy+Math.sin(a)*(R*1.08+l));ctx.stroke()}
+  // segmented rotating rings
+  for(let s=0;s<6;s++)ring(cx,cy,R,t*.5+s*1.047,t*.5+s*1.047+.78,7,'rgba(57,213,255,.9)');
+  for(let s=0;s<4;s++)ring(cx,cy,R*.90,-t*.9+s*1.571,-t*.9+s*1.571+1.05,3,'#1b8fb8');
+  for(let s=0;s<12;s++)ring(cx,cy,R*.80,t*1.6+s*.524,t*1.6+s*.524+.30,10,'rgba(143,241,255,.75)');
+  ring(cx,cy,R*.68,-t*.6,-t*.6+5.4,2,'#39d5ff');
+  for(let s=0;s<3;s++)ring(cx,cy,R*.60,t*2.4+s*2.094,t*2.4+s*2.094+1.25,4,'#ffb347');
+  // scanning sweep
+  const sw=t*1.1,gr=ctx.createConicGradient?null:null;
+  ctx.fillStyle='rgba(80,220,255,.07)';ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,R*1.08,sw,sw+.55);ctx.closePath();ctx.fill();
+  ring(cx,cy,R*1.08,sw,sw+.02,3,'#d8f7ff');
+  // arc reactor: triangle + core
+  const pulse=.92+.08*Math.sin(t*4);
+  ctx.strokeStyle='#aef4ff';ctx.lineWidth=3*d;ctx.beginPath();
+  for(let i=0;i<3;i++){const a=-1.57+i*2.094+t*.35,x=cx+Math.cos(a)*R*.40*pulse,y=cy+Math.sin(a)*R*.40*pulse;
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+  ctx.closePath();ctx.stroke();
   const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.34*pulse);
-  g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#aef4ff');g.addColorStop(1,'rgba(40,180,255,0)');
+  g.addColorStop(0,'#ffffff');g.addColorStop(.4,'#c9f7ff');g.addColorStop(.75,'rgba(80,200,255,.55)');g.addColorStop(1,'rgba(40,180,255,0)');
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*.34*pulse,0,6.283);ctx.fill();
-  for(let i=0;i<10;i++){const a=i/10*6.283-t;
-    ctx.fillStyle='#d9fbff';ctx.beginPath();ctx.arc(cx+Math.cos(a)*R*.30,cy+Math.sin(a)*R*.30,4*d,0,6.283);ctx.fill()}
-  // target reticle following pointer
+  for(let i=0;i<10;i++){const a=i/10*6.283-t*1.2;
+    ctx.fillStyle='#eafcff';ctx.beginPath();ctx.arc(cx+Math.cos(a)*R*.30*pulse,cy+Math.sin(a)*R*.30*pulse,4.5*d,0,6.283);ctx.fill()}
+  // side gauges
+  [.06,.94].forEach((fx,side)=>{const gx=fx*W,gy=H*.5,gh=H*.42;
+    ctx.strokeStyle='rgba(95,227,255,.6)';ctx.lineWidth=2*d;ctx.strokeRect(gx-7*d,gy-gh/2,14*d,gh);
+    const fill=.55+.4*Math.sin(t*1.3+side*2);
+    ctx.fillStyle=side?'#ffb347':'#39d5ff';ctx.fillRect(gx-5*d,gy+gh/2-gh*fill,10*d,gh*fill);
+    for(let i=0;i<=10;i++){ctx.strokeStyle='rgba(174,244,255,.7)';ctx.beginPath();
+      ctx.moveTo(gx+9*d,gy-gh/2+gh*i/10);ctx.lineTo(gx+17*d,gy-gh/2+gh*i/10);ctx.stroke()}});
+  // bottom waveform
+  ctx.strokeStyle='#5fe3ff';ctx.lineWidth=2*d;ctx.beginPath();
+  for(let x=0;x<=W;x+=6*d){const y=H*.93+Math.sin(x*.012/d+t*6)*10*d*Math.sin(x/W*Math.PI);
+    x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+  ctx.stroke();
+  // target reticle
   const tx=mx*W,ty=my*H;
-  ring(tx,ty,34*d,t*3,t*3+4.8,2,'#ffb347');
+  ring(tx,ty,36*d,t*3,t*3+4.8,2,'#ffb347');ring(tx,ty,24*d,-t*4,-t*4+4.2,2,'#ffd9a0');
   ctx.strokeStyle='#ffb347';ctx.lineWidth=2*d;
-  [[-52,0,-38,0],[38,0,52,0],[0,-52,0,-38],[0,38,0,52]].forEach(([a,b,c,e])=>{
+  [[-56,0,-40,0],[40,0,56,0],[0,-56,0,-40],[0,40,0,56]].forEach(([a,b,c,e])=>{
     ctx.beginPath();ctx.moveTo(tx+a*d,ty+b*d);ctx.lineTo(tx+c*d,ty+e*d);ctx.stroke()});
+  ctx.fillStyle='#ffb347';ctx.beginPath();ctx.arc(tx,ty,2.5*d,0,6.283);ctx.fill();
   document.getElementById('pwr').textContent=Math.round(97+3*Math.sin(t*2));
   document.getElementById('alt').textContent=Math.round(120+80*Math.sin(t*.5));
   document.getElementById('int').textContent=Math.round(97+2*Math.cos(t*.7));
