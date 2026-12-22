@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAFIxT — Founder of HOST NEED</title>
+<meta name="description" content="RAFIxT — Founder of HOST NEED. Web hosting, domains, free & paid subdomains, bulk SMS. Python & Laravel developer.">
+<style>
+  :root{
+    --bg:#070b14; --card:#0d1424; --card2:#111a30; --line:#1e2a47;
+    --text:#e8eefc; --muted:#93a4c7; --accent:#4f8cff; --accent2:#9b5cff;
+    --pink:#ff5c9e; --green:#2fd68a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(600px 400px at 15% -5%,rgba(79,140,255,.22),transparent 60%),
+      radial-gradient(700px 500px at 90% 10%,rgba(155,92,255,.18),transparent 60%),
+      radial-gradient(600px 500px at 50% 110%,rgba(255,92,158,.12),transparent 60%);
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  header{
+    position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);
+    background:rgba(7,11,20,.72);border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  nav .links{display:flex;gap:22px}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover{color:var(--text)}
+  @media(max-width:640px){nav .links{display:none}}
+  .hero{padding:84px 0 60px;text-align:center}
+  .avatar{
+    width:110px;height:110px;margin:0 auto 26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2.6rem;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));
+    box-shadow:0 18px 50px rgba(99,102,241,.45);
+  }
+  .hero h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.15}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .role{margin-top:12px;font-size:clamp(1rem,2.6vw,1.25rem);color:var(--muted)}
+  .hero .bio{max-width:640px;margin:20px auto 0;color:var(--muted)}
+  .btns{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;
+    text-decoration:none;font-weight:600;font-size:.98rem;transition:transform .15s,box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;
+    box-shadow:0 10px 30px rgba(99,102,241,.4)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
+  section{padding:52px 0 8px}
+  h2{font-size:1.7rem;margin-bottom:8px}
+  h2 .bar{display:block;width:56px;height:4px;border-radius:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--accent),var(--pink))}
+  .sub{color:var(--muted);margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{
+    background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:18px;padding:26px;
+    transition:transform .15s,border-color .15s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card .icon{font-size:1.9rem;margin-bottom:12px}
+  .card h3{font-size:1.15rem;margin-bottom:6px}
+  .card h3 a{color:var(--text);text-decoration:none}
+  .card h3 a:hover{color:var(--accent)}
+  .card p{color:var(--muted);font-size:.96rem}
+  .card .url{margin-top:14px;font-size:.9rem}
+  .card .url a{color:var(--accent);text-decoration:none;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:10px}
+  .tag{
+    padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);font-size:.92rem;color:var(--text);
+  }
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .contact-grid a.card{display:block;text-decoration:none;color:var(--text)}
+  footer{
+    margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;
+    text-align:center;color:var(--muted);font-size:.94rem;
+  }
+  footer .sig{
+    display:inline-block;margin-bottom:14px;padding:6px 18px;
+    border:2px solid #fff;border-radius:8px;color:#fff;font-weight:700;letter-spacing:1px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">RAFI<span>xT</span></div>
+      <div class="links">
+        <a href="#websites">Websites</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="avatar">R</div>
+    <h1>Hi, I'm <span class="grad">RAFIxT</span></h1>
+    <p class="role">Founder of HOST NEED · Python &amp; Laravel Developer</p>
+    <p class="bio">
+      I build and run online services — web hosting, domains, free &amp; paid
+      subdomains and bulk SMS — and I love making fun open-source tools
+      that run right on your phone.
+    </p>
+    <div class="btns">
+      <a class="btn primary" href="https://hostneed.com" target="_blank" rel="noopener">🌐 Visit HOST NEED</a>
+      <a class="btn ghost" href="https://github.com/rafixt" target="_blank" rel="noopener">🐙 GitHub</a>
+      <a class="btn ghost" href="https://instagram.com/hostneed" target="_blank" rel="noopener">📸 Instagram</a>
+    </div>
+  </div>
+
+  <section id="websites">
+    <h2>🌐 Running Websites<span class="bar"></span></h2>
+    <p class="sub">Live platforms I own and operate.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🖥️</div>
+        <h3><a href="https://hostneed.com" target="_blank" rel="noopener">HOST NEED</a></h3>
+        <p>Web hosting services — shared hosting, reseller hosting, domains and more, at affordable prices with friendly support.</p>
+        <p class="url"><a href="https://hostneed.com" target="_blank" rel="noopener">hostneed.com →</a></p>
+      </div>
+      <div class="card">
+        <div class="icon">🔗</div>
+        <h3><a href="https://sub.zxtbd.top" target="_blank" rel="noopener">ZXT Subdomain</a></h3>
+        <p>Subdomain selling website — get your own free or paid subdomain in minutes and point it anywhere.</p>
+        <p class="url"><a href="https://sub.zxtbd.top" target="_blank" rel="noopener">sub.zxtbd.top →</a></p>
+      </div>
+      <div class="card">
+        <div class="icon">📩</div>
+        <h3><a href="https://sms.zxtbd.top" target="_blank" rel="noopener">ZXT SMS</a></h3>
+        <p>Bulk SMS service — fast, reliable message delivery for businesses, shops and developers.</p>
+        <p class="url"><a href="https://sms.zxtbd.top" target="_blank" rel="noopener">sms.zxtbd.top →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>🚀 What I Do<span class="bar"></span></h2>
+    <p class="sub">Services and skills.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🖥️</div><h3>Web Hosting</h3>
+        <p>Shared, reseller and BDIX hosting with cPanel, instant setup and support.</p></div>
+      <div class="card"><div class="icon">🌍</div><h3>Domains &amp; Subdomains</h3>
+        <p>Domain registration and management, plus free &amp; paid subdomains.</p></div>
+      <div class="card"><div class="icon">📩</div><h3>Bulk SMS</h3>
+        <p>High-volume SMS delivery with an easy panel for campaigns and alerts.</p></div>
+      <div class="card"><div class="icon">🐍</div><h3>Python Tools</h3>
+        <p>Terminal animations, ASCII art and automation scripts for Android/Termux.</p></div>
+      <div class="card"><div class="icon">🛠️</div><h3>Web Development</h3>
+        <p>Building and maintaining web platforms with PHP, Laravel and MySQL.</p></div>
+      <div class="card"><div class="icon">🤝</div><h3>Support</h3>
+        <p>Friendly, fast customer support for every service I run.</p></div>
+    </div>
+    <div style="height:26px"></div>
+    <div class="tags">
+      <span class="tag">PHP</span><span class="tag">Laravel</span>
+      <span class="tag">Python</span><span class="tag">MySQL</span>
+      <span class="tag">cPanel / WHM</span><span class="tag">WHMCS</span>
+      <span class="tag">Linux</span><span class="tag">Git &amp; GitHub</span>
+      <span class="tag">Termux</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>📱 Termux Projects<span class="bar"></span></h2>
+    <p class="sub">Fun Python animations that run live inside Termux on Android.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🎬</div>
+        <h3><a href="https://github.com/rafixt/termux-video-ascii" target="_blank" rel="noopener">termux-video-ascii</a></h3>
+        <p>Play videos in Termux as dots and ASCII symbols.</p></div>
+      <div class="card"><div class="icon">🖼️</div>
+        <h3><a href="https://github.com/rafixt/termux-photo-ascii" target="_blank" rel="noopener">termux-photo-ascii</a></h3>
+        <p>Turn a photo into living coloured ASCII characters.</p></div>
+      <div class="card"><div class="icon">💗</div>
+        <h3><a href="https://github.com/rafixt/termux-hearts" target="_blank" rel="noopener">termux-hearts</a></h3>
+        <p>Glowing neon heart animations, pure Python.</p></div>
+      <div class="card"><div class="icon">🌹</div>
+        <h3><a href="https://github.com/rafixt/termux-flowers" target="_blank" rel="noopener">termux-flowers</a></h3>
+        <p>Blooming rose animations, pure Python.</p></div>
+      <div class="card"><div class="icon">✨</div>
+        <h3><a href="https://github.com/rafixt/termux-animations" target="_blank" rel="noopener">termux-animations</a></h3>
+        <p>Butterfly, globe and birthday animations.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>📬 Contact<span class="bar"></span></h2>
+    <p class="sub">For hosting, domains, subdomains or SMS — reach out any time.</p>
+    <div class="contact-grid">
+      <a class="card" href="https://instagram.com/hostneed" target="_blank" rel="noopener">
+        <div class="icon">📸</div><h3>Instagram</h3><p>@hostneed</p></a>
+      <a class="card" href="mailto:support@hostneed.com">
+        <div class="icon">✉️</div><h3>Email</h3><p>support@hostneed.com</p></a>
+      <a class="card" href="https://hostneed.com" target="_blank" rel="noopener">
+        <div class="icon">🌐</div><h3>Website</h3><p>hostneed.com</p></a>
+      <a class="card" href="https://github.com/rafixt" target="_blank" rel="noopener">
+        <div class="icon">🐙</div><h3>GitHub</h3><p>github.com/rafixt</p></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="sig">RAFIxT</div>
+    <p>© 2026 RAFIxT · HOST NEED · Made with ❤️</p>
+  </footer>
+
+</div>
+</body>
+</html>
