@@ -833,16 +833,6 @@
         </div>
       </article>
       </div>
-  
-      <div class="rating-wrap">
-        <h3>⭐ Rate my work</h3>
-        <div class="rating-num" id="ratingNum">0 / 5</div>
-        <div class="liquid" id="liquid">
-          <div class="dome" id="dome"></div>
-          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
-        </div>
-        <div class="rating-msg" id="ratingMsg">Drag across the stars</div>
-      </div>
 </section>
 
   <!-- SERVICES -->
@@ -1013,37 +1003,5 @@ if(location.hostname.indexOf('rafixt.com')>-1){
 }
 </script>
 
-<script>
-(function(){
-  const box=document.getElementById('liquid'); if(!box) return;
-  const stars=[...box.querySelectorAll('.star')];
-  const num=document.getElementById('ratingNum'), msg=document.getElementById('ratingMsg'), dome=document.getElementById('dome');
-  const words=['Drag across the stars','Poor','Fair','Good','Great','Excellent!'];
-  let rating=0, dragging=false;
-  function render(x){
-    const r=box.getBoundingClientRect();
-    stars.forEach((st,i)=>{
-      const cx=r.left+r.width*(i+0.5)/5;
-      const dx=(x??cx)-cx;
-      const wave=Math.exp(-(dx*dx)/9000)*16;
-      st.style.transform=`translateY(${-wave}px) scale(${1+wave/60})`;
-      st.classList.toggle('on', i<rating);
-    });
-    num.textContent=rating+' / 5';
-    msg.textContent=words[rating];
-    if(x!=null){ dome.style.left=(x-r.left)+'px'; dome.style.opacity=1; }
-  }
-  function setFromEvent(e){
-    const r=box.getBoundingClientRect();
-    const x=Math.min(Math.max(e.clientX,r.left),r.right);
-    rating=Math.min(5,Math.max(1,Math.ceil((x-r.left)/r.width*5)));
-    render(x);
-  }
-  box.addEventListener('pointerdown',e=>{dragging=true;box.setPointerCapture(e.pointerId);setFromEvent(e)});
-  box.addEventListener('pointermove',e=>{if(dragging)setFromEvent(e)});
-  box.addEventListener('pointerup',()=>{dragging=false;dome.style.opacity=0;render(null)});
-  render(null);
-})();
-</script>
 </body>
 </html>
