@@ -54,10 +54,11 @@ function drawHole(g,t){
   if(Math.hypot((x-22)/1.5,y-27)>7.5)put(g,x,y,r<13?'#ffe6b0':r<19?'#ffb060':'#c06030');}
  for(let i=0;i<70;i++){const a=i/70*6.283;
   put(g,22+Math.cos(a)*10.5,27+Math.sin(a)*7,'#fff2d0');}}
-function drawButterfly(g,t){const flap=0.55+0.45*Math.abs(Math.sin(t*5));
- for(const side of[-1,1])for(const [wy,wr] of [[18,11],[36,9]])
-  for(let i=0;i<600;i++){const a=rnd()*6.283,r=Math.sqrt(rnd());
-   const x=side*(2+Math.abs(Math.cos(a))*wr*r)*flap+side*2,y=wy+Math.sin(a)*wr*0.72*r;
+function drawButterfly(g,t){const flap=0.6+0.4*Math.abs(Math.sin(t*5));
+ for(const side of[-1,1])for(const [wy,wr,tilt] of [[20,12,-0.5],[34,9,0.5]])
+  for(let i=0;i<700;i++){const a=rnd()*6.283,r=Math.sqrt(rnd());
+   const lx=Math.abs(Math.cos(a))*wr*r,ly=Math.sin(a)*wr*0.62*r;
+   const x=side*(1+lx*flap),y=wy+ly+lx*tilt;
    put(g,22+x,y,side<0?'#b48cff':'#ff8cc8');}
  for(let j=-10;j<11;j++)put(g,22,27+j,'#e8e8ff');
  put(g,20,15,'#fff');put(g,24,15,'#fff');}
